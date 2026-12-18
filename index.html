@@ -1,0 +1,872 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#090d1b">
+<title>BURMALDA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #090d1b;
+  --text: #f5f7ff;
+  --muted: #929db5;
+  --blue: #70aaff;
+  --purple: #a58aff;
+  --glass: rgba(255,255,255,.075);
+  --border: rgba(255,255,255,.12);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 15% 5%, #254b83 0%, transparent 36%),
+    radial-gradient(ellipse at 90% 30%, #49316f 0%, transparent 34%),
+    radial-gradient(ellipse at 50% 100%, #142d55 0%, transparent 45%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Manrope', sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ambient {
+  position: fixed;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: .2;
+  pointer-events: none;
+  z-index: -1;
+  animation: ambientMove 16s ease-in-out infinite alternate;
+}
+
+.ambient.one {
+  background: #347dff;
+  top: 10%;
+  left: -150px;
+}
+
+.ambient.two {
+  background: #a16cff;
+  right: -160px;
+  top: 48%;
+  animation-delay: -7s;
+}
+
+@keyframes ambientMove {
+  from { transform: translate3d(0,0,0) scale(1); }
+  to { transform: translate3d(45px,35px,0) scale(1.2); }
+}
+
+.app {
+  width: 100%;
+  max-width: 520px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 22px 18px 115px;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 12px 40px rgba(0,0,0,.13),
+              inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  animation: appear .7s ease both;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(110,174,255,.3), rgba(151,113,255,.18));
+  border: 1px solid rgba(151,193,255,.35);
+  box-shadow: 0 0 25px rgba(76,139,255,.2);
+}
+
+.logo svg {
+  width: 31px;
+  height: 31px;
+}
+
+.brand-name {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.brand-sub {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-top: 2px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 30px;
+  font-size: 10px;
+  color: #b7f4d0;
+  letter-spacing: 1px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  background: #62e5a0;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #62e5a0;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+  animation: pageIn .55s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(13px); filter: blur(5px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  color: #9dbfff;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.hero {
+  position: relative;
+  padding: 27px 23px;
+  min-height: 265px;
+  border-radius: 30px;
+  overflow: hidden;
+  background:
+    linear-gradient(130deg, rgba(61,117,197,.36), rgba(117,78,174,.22)),
+    rgba(255,255,255,.06);
+  border: 1px solid rgba(175,205,255,.2);
+  box-shadow: 0 20px 55px rgba(0,0,0,.2),
+              inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  right: -75px;
+  top: -75px;
+  background: radial-gradient(circle, rgba(123,181,255,.42), rgba(135,104,255,.08) 60%, transparent 72%);
+  filter: blur(5px);
+  animation: breathe 7s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  right: 12px;
+  bottom: -100px;
+  border-radius: 50%;
+  background: #8d78ff;
+  filter: blur(75px);
+  opacity: .35;
+}
+
+@keyframes breathe {
+  from { transform: scale(.85); opacity: .65; }
+  to { transform: scale(1.15); opacity: 1; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: clamp(29px, 8vw, 39px);
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+  margin: 0 0 13px;
+  font-weight: 800;
+}
+
+.hero p {
+  color: #c1cce1;
+  font-size: 13px;
+  line-height: 1.7;
+  max-width: 260px;
+  margin: 0 0 23px;
+}
+
+.primary-btn {
+  border: 0;
+  padding: 13px 19px;
+  border-radius: 15px;
+  font-weight: 800;
+  font-size: 12px;
+  color: white;
+  background: linear-gradient(110deg, #5b9fff, #8c79f7);
+  box-shadow: 0 8px 25px rgba(87,135,255,.25);
+  transition: transform .3s ease, box-shadow .3s ease, filter .3s ease;
+}
+
+.primary-btn:active {
+  transform: scale(.96);
+  filter: brightness(1.15);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 29px 2px 15px;
+}
+
+.section-heading h2 {
+  font-size: 16px;
+  margin: 0;
+  letter-spacing: -.3px;
+}
+
+.section-heading span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+
+.feature {
+  min-height: 140px;
+  padding: 17px;
+  border-radius: 23px;
+  transition: transform .35s ease, background .35s ease;
+}
+
+.feature:active {
+  transform: scale(.97);
+  background: rgba(255,255,255,.12);
+}
+
+.feature-icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 17px;
+  color: #b8d5ff;
+  background: linear-gradient(145deg, rgba(103,164,255,.2), rgba(151,119,255,.16));
+  border: 1px solid rgba(170,200,255,.17);
+}
+
+.feature-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.feature h3 {
+  font-size: 13px;
+  margin: 0 0 5px;
+}
+
+.feature p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.info-strip {
+  margin-top: 13px;
+  padding: 17px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.info-symbol {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(105,158,255,.15);
+  color: #a9cbff;
+  font-size: 17px;
+}
+
+.info-strip strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.info-strip small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 8px 0 7px;
+}
+
+.page-description {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0 0 23px;
+}
+
+.product {
+  padding: 19px;
+  border-radius: 23px;
+  margin-bottom: 12px;
+  transition: transform .3s ease, background .3s ease;
+}
+
+.product:active {
+  transform: scale(.985);
+  background: rgba(255,255,255,.11);
+}
+
+.product-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.product h3 {
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+
+.product p {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.product-label {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #bcd6ff;
+  background: rgba(105,160,255,.13);
+  border: 1px solid rgba(125,173,255,.18);
+  padding: 7px 10px;
+  border-radius: 20px;
+}
+
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 17px;
+}
+
+.price {
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.price small {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.outline-btn {
+  background: rgba(255,255,255,.07);
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  transition: background .3s ease, transform .3s ease;
+}
+
+.outline-btn:active {
+  transform: scale(.96);
+  background: rgba(255,255,255,.14);
+}
+
+.profile-card {
+  padding: 24px;
+  border-radius: 26px;
+  text-align: center;
+  margin-top: 22px;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 25px;
+  margin: 0 auto 15px;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+  font-weight: 800;
+  background: linear-gradient(145deg, #5c9fff, #9875f7);
+  box-shadow: 0 10px 30px rgba(92,139,255,.25);
+}
+
+.profile-card h2 {
+  font-size: 17px;
+  margin: 0 0 5px;
+}
+
+.profile-card p {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 0;
+}
+
+.profile-stat {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 2px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.profile-stat:last-child {
+  border-bottom: 0;
+}
+
+.profile-stat span {
+  color: var(--muted);
+}
+
+.support-card {
+  padding: 21px;
+  border-radius: 23px;
+  margin-top: 13px;
+}
+
+.support-card h3 {
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.support-card p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 0 0 15px;
+}
+
+.note {
+  color: #9ba8bf;
+  font-size: 10px;
+  line-height: 1.7;
+  margin-top: 18px;
+  text-align: center;
+}
+
+.bottom-nav {
+  position: fixed;
+  z-index: 10;
+  bottom: max(15px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(460px, calc(100% - 30px));
+  padding: 8px;
+  border-radius: 23px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: rgba(20,27,46,.78);
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 15px 50px rgba(0,0,0,.35),
+              inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+}
+
+.nav-item {
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #8793aa;
+  padding: 9px 3px 7px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  transition: color .35s ease, background .35s ease, transform .35s ease;
+}
+
+.nav-item svg {
+  width: 20px;
+  height: 20px;
+  transition: transform .35s ease;
+}
+
+.nav-item span {
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.nav-item.active {
+  color: #c5dcff;
+  background: linear-gradient(135deg, rgba(102,164,255,.2), rgba(159,125,255,.14));
+}
+
+.nav-item.active svg {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 0 7px rgba(113,169,255,.6));
+}
+
+button:focus-visible {
+  outline: 2px solid #8ab8ff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="ambient one"></div>
+<div class="ambient two"></div>
+
+<div class="app">
+
+  <header class="header">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 120 120" fill="none">
+          <path d="M37 29V91H61C84 91 91 61 66 58C86 51 79 29 59 29Z"
+            stroke="url(#g)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M37 60H66" stroke="#9bdcff" stroke-width="6" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="g" x1="30" y1="20" x2="95" y2="100">
+              <stop stop-color="#9ceaff"/>
+              <stop offset=".5" stop-color="#579dff"/>
+              <stop offset="1" stop-color="#b39aff"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">BURMALDA</div>
+        <div class="brand-sub">DIGITAL EXPERIENCE</div>
+      </div>
+    </div>
+
+    <div class="status glass">
+      <span class="status-dot"></span>
+      ONLINE
+    </div>
+  </header>
+
+  <main>
+    <section class="page active" id="home">
+      <div class="eyebrow">WELCOME TO BURMALDA</div>
+
+      <div class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">YOUR DIGITAL SPACE</div>
+          <h1>Всё нужное.<br>В одном месте.</h1>
+          <p>Открой для себя удобный цифровой сервис с простым и понятным интерфейсом.</p>
+          <button class="primary-btn" onclick="showPage('catalog')">
+            Открыть каталог <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <h2>Возможности</h2>
+        <span>BURMALDA</span>
+      </div>
+
+      <div class="grid">
+        <div class="feature glass">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="4" y="4" width="16" height="16" rx="4"/>
+              <path d="M8 9h8M8 13h5"/>
+            </svg>
+          </div>
+          <h3>Каталог</h3>
+          <p>Обзор доступных предложений</p>
+        </div>
+
+        <div class="feature glass">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="8" r="3.5"/>
+              <path d="M5 20c0-3.5 2.8-6 7-6s7 2.5 7 6"/>
+            </svg>
+          </div>
+          <h3>Профиль</h3>
+          <p>Информация об аккаунте</p>
+        </div>
+
+        <div class="feature glass">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M4 5h16v11H9l-5 4V5Z"/>
+              <path d="M8 9h8M8 13h5"/>
+            </svg>
+          </div>
+          <h3>Поддержка</h3>
+          <p>Ответы на вопросы</p>
+        </div>
+
+        <div class="feature glass">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M12 3 14.8 9.2 21 12l-6.2 2.8L12 21l-2.8-6.2L3 12l6.2-2.8L12 3Z"/>
+            </svg>
+          </div>
+          <h3>Удобство</h3>
+          <p>Минимализм в каждой детали</p>
+        </div>
+      </div>
+
+      <div class="info-strip glass">
+        <div class="info-symbol">✦</div>
+        <div>
+          <strong>Добро пожаловать</strong>
+          <small>Это демонстрационная версия Burmalda.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="catalog">
+      <div class="eyebrow">EXPLORE</div>
+      <h1 class="page-title">Каталог</h1>
+      <p class="page-description">Здесь собраны демонстрационные карточки цифровых предложений.</p>
+
+      <div class="product glass">
+        <div class="product-top">
+          <div class="product-label">DIGITAL</div>
+          <div class="product-label">DEMO</div>
+        </div>
+        <h3>Стандартный пакет</h3>
+        <p>Пример карточки цифрового предложения с кратким описанием.</p>
+        <div class="product-bottom">
+          <div class="price">Демо <small>пример</small></div>
+          <button class="outline-btn" onclick="demoMessage()">Подробнее</button>
+        </div>
+      </div>
+
+      <div class="product glass">
+        <div class="product-top">
+          <div class="product-label">PREMIUM</div>
+          <div class="product-label">DEMO</div>
+        </div>
+        <h3>Расширенный пакет</h3>
+        <p>Ещё один пример оформления предложения в каталоге.</p>
+        <div class="product-bottom">
+          <div class="price">Демо <small>пример</small></div>
+          <button class="outline-btn" onclick="demoMessage()">Подробнее</button>
+        </div>
+      </div>
+
+      <p class="note">Карточки предназначены для демонстрации интерфейса. Покупки и платежи не подключены.</p>
+    </section>
+
+    <section class="page" id="profile">
+      <div class="eyebrow">PERSONAL SPACE</div>
+      <h1 class="page-title">Профиль</h1>
+      <p class="page-description">Информация о пользователе.</p>
+
+      <div class="profile-card glass">
+        <div class="avatar">B</div>
+        <h2>Гость Burmalda</h2>
+        <p>Демонстрационный аккаунт</p>
+      </div>
+
+      <div class="product glass" style="margin-top:14px">
+        <div class="profile-stat">
+          <span>Статус</span>
+          <strong>Гость</strong>
+        </div>
+        <div class="profile-stat">
+          <span>Аккаунт</span>
+          <strong>Демо</strong>
+        </div>
+        <div class="profile-stat">
+          <span>Сервис</span>
+          <strong>Burmalda</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="support">
+      <div class="eyebrow">WE ARE HERE TO HELP</div>
+      <h1 class="page-title">Поддержка</h1>
+      <p class="page-description">Раздел с информацией и ответами на вопросы.</p>
+
+      <div class="support-card glass">
+        <h3>Центр помощи</h3>
+        <p>Здесь можно разместить ответы на часто задаваемые вопросы и полезную информацию о сервисе.</p>
+        <button class="outline-btn" onclick="demoMessage()">Открыть справку</button>
+      </div>
+
+      <div class="support-card glass">
+        <h3>Связь с командой</h3>
+        <p>Добавь сюда официальный контакт поддержки, когда он будет готов.</p>
+        <button class="outline-btn" onclick="demoMessage()">Контакты</button>
+      </div>
+
+      <p class="note">Burmalda · Digital Experience</p>
+    </section>
+  </main>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" data-page="home" onclick="showPage('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+      <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z"/>
+    </svg>
+    <span>Главная</span>
+  </button>
+
+  <button class="nav-item" data-page="catalog" onclick="showPage('catalog')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+      <rect x="3" y="3" width="8" height="8" rx="2"/>
+      <rect x="13" y="3" width="8" height="8" rx="2"/>
+      <rect x="3" y="13" width="8" height="8" rx="2"/>
+      <rect x="13" y="13" width="8" height="8" rx="2"/>
+    </svg>
+    <span>Каталог</span>
+  </button>
+
+  <button class="nav-item" data-page="profile" onclick="showPage('profile')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+      <circle cx="12" cy="8" r="3.5"/>
+      <path d="M5 20c0-3.5 2.8-6 7-6s7 2.5 7 6"/>
+    </svg>
+    <span>Профиль</span>
+  </button>
+
+  <button class="nav-item" data-page="support" onclick="showPage('support')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+      <path d="M4 5h16v11H9l-5 4V5Z"/>
+      <path d="M8 9h8M8 13h5"/>
+    </svg>
+    <span>Помощь</span>
+  </button>
+</nav>
+
+<script>
+function showPage(pageName) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.classList.remove('active');
+  });
+
+  const page = document.getElementById(pageName);
+  const nav = document.querySelector(`[data-page="${pageName}"]`);
+
+  if (page) page.classList.add('active');
+  if (nav) nav.classList.add('active');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function demoMessage() {
+  const message = document.createElement('div');
+  message.textContent = 'Это демонстрационная функция Burmalda';
+  message.style.cssText = `
+    position:fixed;
+    z-index:30;
+    left:50%;
+    bottom:105px;
+    transform:translateX(-50%);
+    width:max-content;
+    max-width:calc(100% - 35px);
+    padding:14px 19px;
+    border-radius:16px;
+    color:white;
+    font:600 12px Manrope,sans-serif;
+    text-align:center;
+    background:rgba(38,49,76,.9);
+    border:1px solid rgba(255,255,255,.17);
+    backdrop-filter:blur(20px);
+    box-shadow:0 12px 35px rgba(0,0,0,.3);
+    animation:appear .3s ease both;
+  `;
+
+  document.body.appendChild(message);
+  setTimeout(() => {
+    message.style.transition = 'opacity .35s ease, transform .35s ease';
+    message.style.opacity = '0';
+    message.style.transform = 'translate(-50%, 10px)';
+    setTimeout(() => message.remove(), 400);
+  }, 2100);
+}
+</script>
+</body>
+</html>
