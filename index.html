@@ -589,7 +589,7 @@ button:focus-visible {
   }
 }
 </style>
-</head>
+</head> <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <body>
 <div class="ambient one"></div>
@@ -739,10 +739,10 @@ button:focus-visible {
       <p class="page-description">Информация о пользователе.</p>
 
       <div class="profile-card glass">
-        <div class="avatar">B</div>
-        <h2>Гость Burmalda</h2>
-        <p>Демонстрационный аккаунт</p>
-      </div>
+      <div class="avatar" id="userAvatar">B</div>
+      <h2 id="userName">Загрузка...</h2>
+      <p id="userUsername">Telegram-профиль</p>
+</div>
 
       <div class="product glass" style="margin-top:14px">
         <div class="profile-stat">
@@ -818,7 +818,33 @@ button:focus-visible {
 </nav>
 
 <script>
-function showPage(pageName) {
+function showPage(pageName) { const tg = window.Telegram?.WebApp;
+
+if (tg) {
+  tg.ready();
+  tg.expand();
+}
+
+const telegramUser = tg?.initDataUnsafe?.user;
+
+if (telegramUser) {
+  const firstName = telegramUser.first_name || "Пользователь";
+  const lastName = telegramUser.last_name || "";
+  const username = telegramUser.username;
+
+  document.getElementById("userName").textContent =
+    `${firstName} ${lastName}`.trim();
+
+  document.getElementById("userUsername").textContent =
+    username ? `@${username}` : "Пользователь Telegram";
+
+  document.getElementById("userAvatar").textContent =
+    firstName.charAt(0).toUpperCase();
+} else {
+  document.getElementById("userName").textContent = "Гость Burmalda";
+  document.getElementById("userUsername").textContent =
+    "Открой приложение через Telegram";
+}
   document.querySelectorAll('.page').forEach(page => {
     page.classList.remove('active');
   });
